@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Pinecone RAG Demo</title>
+<style>
+  body {
+    font-family: -apple-system, Segoe UI, Helvetica, Arial, sans-serif;
+    max-width: 720px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    color: #1a1a1a;
+  }
+  h1 { font-size: 1.4rem; }
+  section {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+  input[type="file"], input[type="text"] {
+    width: 100%;
+    padding: 0.5rem;
+    margin-bottom: 0.75rem;
+    box-sizing: border-box;
+  }
+  button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 0.55rem 1.1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  button:disabled { background: #93b8f5; cursor: not-allowed; }
+  pre {
+    background: #f6f6f6;
+    border-radius: 6px;
+    padding: 0.75rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin-top: 0.75rem;
+  }
+  .status { font-size: 0.9rem; color: #555; margin-top: 0.5rem; }
+  .checkbox-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+  .checkbox-row label { margin: 0; font-weight: normal; }
+</style>
+</head>
+<body>
+
+<h1>Pinecone RAG Demo</h1>
+
+<section id="upload-section">
+  <h2>Upload Markdown &rarr; Convert &rarr; Ingest</h2>
+  <label for="markdown-file-input">Markdown file(s) (.md / .markdown)</label>
+  <input type="file" id="markdown-file-input" accept=".md,.markdown" multiple />
+
+  <div class="checkbox-row">
+    <input type="checkbox" id="split-sections-checkbox" />
+    <label for="split-sections-checkbox">Split each file into sections by heading</label>
+  </div>
+
+  <button id="convert-and-ingest-button">Convert &amp; Ingest</button>
+  <div class="status" id="upload-status"></div>
+  <pre id="upload-result" style="display:none;"></pre>
+</section>
+
+<section id="pdf-upload-section">
+  <h2>Upload PDF &rarr; Convert &rarr; Ingest</h2>
+  <label for="pdf-file-input">PDF file(s) (.pdf)</label>
+  <input type="file" id="pdf-file-input" accept=".pdf" multiple />
+
+  <div class="checkbox-row">
+    <input type="checkbox" id="pdf-split-sections-checkbox" />
+    <label for="pdf-split-sections-checkbox">Split each file into sections by heading</label>
+  </div>
+
+  <button id="convert-and-ingest-pdf-button">Convert &amp; Ingest</button>
+  <div class="status" id="pdf-upload-status"></div>
+  <pre id="pdf-upload-result" style="display:none;"></pre>
+</section>
+
+<section id="jsonl-upload-section">
+  <h2>Upload JSONL &rarr; Ingest</h2>
+  <label for="jsonl-file-input">JSONL file (.jsonl)</label>
+  <input type="file" id="jsonl-file-input" accept=".jsonl" />
+
+  <button id="ingest-jsonl-button">Ingest</button>
+  <div class="status" id="jsonl-upload-status"></div>
+  <pre id="jsonl-upload-result" style="display:none;"></pre>
+</section>
+
+<section id="query-section">
+  <h2>Ask a Question</h2>
+  <label for="question-input">Your question</label>
+  <input type="text" id="question-input" placeholder="e.g. What gifts would help my daughter get into science?" />
+  <button id="ask-question-button">Ask</button>
+  <div class="status" id="query-status"></div>
+  <pre id="query-result" style="display:none;"></pre>
+</section>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+.env
+.env.example
+__pycache__/
+*.pyc
+server.pid
+server.log
+server.err.log
+*.ipynb
+amazon-products.jsonl
+*.pdf
+*.md
+!requirements.txt
+.venv/
